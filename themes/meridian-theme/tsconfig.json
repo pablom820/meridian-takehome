@@ -10,6 +10,7 @@
 		"jsx": "react-jsx",
 		"isolatedModules": true,
 		"skipLibCheck": true,
+		"noEmit": true,
 		"rootDir": ".",
 		"typeRoots": ["./types", "./node_modules/@types"]
 	},
