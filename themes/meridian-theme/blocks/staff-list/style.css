@@ -18,3 +18,51 @@
 .meridian-staff-list__more-link {
 	font-weight: 600;
 }
+
+/* Department filter (enabled on the /team/ directory). */
+.meridian-staff-filter {
+	margin-block-end: var(--wp--preset--spacing--32, 2rem);
+}
+
+.meridian-staff-filter__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--8, 0.5rem);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.meridian-staff-filter__link {
+	border: 1px solid var(--wp--preset--color--border, #dde3ef);
+	border-radius: 999px;
+	color: var(--wp--preset--color--ink, #0d1730);
+	display: inline-block;
+	font-size: var(--wp--preset--font-size--minus-1, 0.875rem);
+	padding: 0.4em 1em;
+	text-decoration: none;
+}
+
+.meridian-staff-filter__link:hover {
+	border-color: var(--wp--preset--color--navy, #14245c);
+}
+
+.meridian-staff-filter__link:focus-visible {
+	outline: 2px solid var(--wp--preset--color--accent, #f5a623);
+	outline-offset: 2px;
+}
+
+.meridian-staff-filter__link[aria-current] {
+	background-color: var(--wp--preset--color--navy, #14245c);
+	border-color: var(--wp--preset--color--navy, #14245c);
+	color: var(--wp--preset--color--base, #fff);
+}
+
+.meridian-staff-list__empty {
+	margin: 0;
+}
+
+.meridian-staff-list__empty-link {
+	font-weight: 600;
+	text-decoration: underline;
+}

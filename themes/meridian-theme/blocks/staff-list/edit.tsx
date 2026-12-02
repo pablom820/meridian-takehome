@@ -1,10 +1,53 @@
 import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
 import type { BlockEditProps } from '@wordpress/blocks';
-import { PanelBody, Placeholder, RangeControl, Spinner } from '@wordpress/components';
+import {
+	PanelBody,
+	Placeholder,
+	RangeControl,
+	Spinner,
+	ToggleControl,
+} from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
+import { decodeEntities } from '@wordpress/html-entities';
 import { __ } from '@wordpress/i18n';
 
 import { StaffCardPreview, toStaffCardProps, type StaffRecord } from '../shared/staff-card-preview';
+
+/**
+ * Shape of a staff_department REST record (only the fields the preview uses).
+ */
+interface DepartmentRecord {
+	id: number;
+	name: string;
+}
+
+/*
+ * Editor preview of the department filter.
+ *
+ * Mirrors the markup and class names rendered by markup.php so the block styles
+ * apply to both. Items are inert here, with "All departments" shown as selected.
+ */
+const DepartmentFilterPreview = ({ departments }: { departments: DepartmentRecord[] }) => (
+	<nav
+		className="meridian-staff-filter"
+		aria-label={__('Filter the team by department', 'meridian-theme')}
+	>
+		<ul className="meridian-staff-filter__list">
+			<li className="meridian-staff-filter__item">
+				<span className="meridian-staff-filter__link" aria-current="page">
+					{__('All departments', 'meridian-theme')}
+				</span>
+			</li>
+			{departments.map((department) => (
+				<li key={department.id} className="meridian-staff-filter__item">
+					<span className="meridian-staff-filter__link">
+						{decodeEntities(department.name)}
+					</span>
+				</li>
+			))}
+		</ul>
+	</nav>
+);
 
 export const BlockEdit = ({
 	attributes,
@@ -12,6 +55,21 @@ export const BlockEdit = ({
 }: BlockEditProps<Record<string, unknown>>) => {
 	const blockProps = useBlockProps();
 	const maxPosts = Number(attributes.maxPosts) || 0;
+	const showDepartmentFilter = Boolean(attributes.showDepartmentFilter);
+
+	// Same rule as the front end: only departments that have published staff.
+	const departments = useSelect(
+		(select) =>
+			showDepartmentFilter
+				? ((select('core') as any).getEntityRecords('taxonomy', 'staff_department', {
+						per_page: -1,
+						hide_empty: true,
+						orderby: 'name',
+						order: 'asc',
+					}) as DepartmentRecord[] | null)
+				: null,
+		[showDepartmentFilter],
+	);
 
 	const staff = useSelect(
 		(select) =>
@@ -37,6 +95,15 @@ export const BlockEdit = ({
 					onChange={(value) => setAttributes({ maxPosts: value ?? 0 })}
 					min={0}
 					max={12}
+				/>
+				<ToggleControl
+					label={__('Show department filter', 'meridian-theme')}
+					help={__(
+						'Lets visitors narrow the list to one department. The selection is kept in the page address so it can be shared.',
+						'meridian-theme',
+					)}
+					checked={showDepartmentFilter}
+					onChange={(value) => setAttributes({ showDepartmentFilter: value })}
 				/>
 			</PanelBody>
 		</InspectorControls>
@@ -79,6 +146,7 @@ export const BlockEdit = ({
 		<>
 			{controls}
 			<div {...blockProps}>
+				{departments?.length ? <DepartmentFilterPreview departments={departments} /> : null}
 				<div className="meridian-staff-list">
 					{visible.map((member) => (
 						<StaffCardPreview key={member.id} {...toStaffCardProps(member)} />

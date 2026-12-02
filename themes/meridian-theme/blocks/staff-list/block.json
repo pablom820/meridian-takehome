@@ -6,7 +6,7 @@
 	"title": "Staff List",
 	"category": "widgets",
 	"icon": "grid-view",
-	"description": "Displays the full staff directory as a grid of cards.",
+	"description": "Displays the staff directory as a grid of cards, optionally filterable by department.",
 	"keywords": [
 		"staff",
 		"team",
@@ -17,6 +17,10 @@
 		"maxPosts": {
 			"type": "number",
 			"default": 0
+		},
+		"showDepartmentFilter": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {
