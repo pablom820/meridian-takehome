@@ -1,0 +1,61 @@
+/**
+ * Front-end and editor styles for the Testimonial block.
+ *
+ * Mirrors the homepage's featured-quote presentation (a centred quote with a
+ * muted, uppercase attribution) and scopes it to the block, so a testimonial
+ * looks the same wherever it is placed. Background and vertical spacing are
+ * left to the placement (block supports or a section class).
+ */
+
+.wp-block-meridian-testimonial {
+	text-align: center;
+}
+
+/* Full-width placements keep their text off the viewport edges. */
+.wp-block-meridian-testimonial.alignfull {
+	padding-inline: var(--wp--style--root--padding-left, 1rem) var(--wp--style--root--padding-right, 1rem);
+}
+
+.meridian-testimonial {
+	margin: 0 auto;
+	max-inline-size: 52rem;
+}
+
+.meridian-testimonial__quote {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	quotes: "\201C" "\201D";
+}
+
+.meridian-testimonial__quote p {
+	font-size: var(--wp--preset--font-size--heading-3, 1.75rem);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	margin: 0;
+}
+
+.meridian-testimonial__quote p::before {
+	content: open-quote;
+}
+
+.meridian-testimonial__quote p::after {
+	content: close-quote;
+}
+
+.meridian-testimonial__attribution {
+	color: var(--wp--preset--color--muted, #5a6580);
+	display: flex;
+	flex-direction: column;
+	font-size: var(--wp--preset--font-size--minus-1, 0.875rem);
+	gap: 0.25rem;
+	letter-spacing: 0.04em;
+	margin-block-start: var(--wp--preset--spacing--16, 1rem);
+	text-transform: uppercase;
+}
+
+.meridian-testimonial__name {
+	color: var(--wp--preset--color--ink, #0d1730);
+	font-weight: 600;
+}
