@@ -13,7 +13,12 @@
 		"directory"
 	],
 	"textdomain": "meridian-theme",
-	"attributes": {},
+	"attributes": {
+		"maxPosts": {
+			"type": "number",
+			"default": 0
+		}
+	},
 	"supports": {
 		"html": false,
 		"align": [
