@@ -1,0 +1,47 @@
+/**
+ * Front-end and editor styles for the Market Snapshot block.
+ *
+ * The grid, label, value and change rules moved here unchanged from the
+ * homepage section styles (components/sections.css), so the block carries its
+ * own presentation into the editor as well as the front end.
+ */
+
+.meridian-markets__grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--24, 1rem);
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	margin-block: var(--wp--preset--spacing--12, 0.75rem) 0;
+}
+
+.meridian-markets__item {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.meridian-markets__item dt,
+.meridian-markets__item dd {
+	margin: 0;
+}
+
+.meridian-markets__label {
+	color: var(--wp--preset--color--ink);
+	font-weight: 600;
+}
+
+.meridian-markets__value {
+	font-size: var(--wp--preset--font-size--heading-4);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.meridian-markets__change {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--minus-1);
+}
+
+.meridian-markets__note {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--minus-2, 0.75rem);
+	margin-block: var(--wp--preset--spacing--16, 1rem) 0;
+}
