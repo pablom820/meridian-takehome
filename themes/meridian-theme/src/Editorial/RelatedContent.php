@@ -92,7 +92,8 @@ class RelatedContent implements ModuleInterface {
 	 * @return array<int, int> Related article IDs.
 	 */
 	private function get_related_article_ids( int $post_id ): array {
-		$cache_key = 'meridian_related_articles';
+		// The result is specific to this article, so the cache entry must be too.
+		$cache_key = 'meridian_related_articles_' . $post_id;
 
 		$cached = get_transient( $cache_key );
 
@@ -143,6 +144,12 @@ class RelatedContent implements ModuleInterface {
 		$items = '';
 
 		foreach ( $related_ids as $related_id ) {
+			// The IDs may come from cache, so an article unpublished since then
+			// must be skipped here rather than linked (BR-010).
+			if ( 'publish' !== get_post_status( $related_id ) ) {
+				continue;
+			}
+
 			$permalink = get_permalink( $related_id );
 
 			if ( false === $permalink ) {
