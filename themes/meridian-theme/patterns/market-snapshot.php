@@ -1,36 +1,18 @@
 <?php
 /**
- * Title: Market Snapshot (placeholder)
+ * Title: Market Snapshot
  * Slug: meridian-theme/market-snapshot
- * Description: Homepage market-snapshot band. Placeholder for ticket MER-528.
+ * Description: Homepage market-snapshot band: headline index levels and daily changes.
  * Inserter: false
  *
  * @package MeridianTheme
  *
- * MER-528 · This is the market snapshot placeholder, included on the homepage
- * (templates/front-page.html) as a partial. It renders the index names with
- * dashes and an "Awaiting live data" note — nothing fetches live data yet.
- * The ticket (tickets/T4-market-snapshot.md) is to replace this static content
- * with a dynamic, server-rendered snapshot from a public market-data source.
+ * Included on the homepage (templates/front-page.html) as a partial. The live
+ * data is rendered by the dynamic `meridian/market-snapshot` block rather than
+ * printed here: the Site Editor inlines a template's patterns, so values printed
+ * in this file would be saved into the template as static markup the first time
+ * it is edited (see ADR-002).
  */
 
 ?>
-<!-- wp:html -->
-<div class="meridian-markets__grid" role="presentation">
-	<div class="meridian-markets__item">
-		<span class="meridian-markets__label">Dow Jones</span>
-		<span class="meridian-markets__value">—</span>
-		<span class="meridian-markets__change">Awaiting live data</span>
-	</div>
-	<div class="meridian-markets__item">
-		<span class="meridian-markets__label">S&amp;P 500</span>
-		<span class="meridian-markets__value">—</span>
-		<span class="meridian-markets__change">Awaiting live data</span>
-	</div>
-	<div class="meridian-markets__item">
-		<span class="meridian-markets__label">Nasdaq</span>
-		<span class="meridian-markets__value">—</span>
-		<span class="meridian-markets__change">Awaiting live data</span>
-	</div>
-</div>
-<!-- /wp:html -->
+<!-- wp:meridian/market-snapshot /-->

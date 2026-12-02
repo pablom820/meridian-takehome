@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "meridian/market-snapshot",
+	"version": "1.0.0",
+	"title": "Market Snapshot",
+	"category": "widgets",
+	"icon": "chart-line",
+	"description": "Shows the latest level and daily change of a few headline market indices, fetched when the page is viewed.",
+	"keywords": [
+		"markets",
+		"indices",
+		"snapshot"
+	],
+	"textdomain": "meridian-theme",
+	"attributes": {},
+	"supports": {
+		"html": false,
+		"inserter": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./markup.php"
+}
